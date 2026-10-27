@@ -1,0 +1,23 @@
+Work on the existing Tractir / Billy Bones Inn Ren'Py project. The first-person fight/hunt design is now checked into devdocs/first_person_combat/. You do not need the original ChatGPT conversation.
+
+Read devdocs/README.md and any local AGENTS.md, then read:
+1. devdocs/first_person_combat/README.md
+2. devdocs/first_person_combat/COMBAT_HANDOFF.md
+3. devdocs/first_person_combat/EXISTING_CODE_MAP.md
+4. devdocs/first_person_combat/SCREEN_AND_MOTION_SPEC.md
+5. devdocs/first_person_combat/first_person_combat_preview.html
+Use SOURCE_USER_MESSAGES.md if a requirement needs clarification.
+
+Check the current branch, local changes and differences from audit commit d33c0679de561ae7a27347227de2d319b71f0341. Preserve existing work. If this folder is missing, fetch the GitHub changes and integrate the documentation safely; do not reset or discard the checkout to match the audit.
+
+The goal is an integrated first-person combat/hunt screen with the player's portrait at bottom center, real companion faces when present, compact Health/Strength bars, and a low armor/weapon/ammo/item strip. Keep the enemy scene prominent. Use the visual reference for composition and the actual Ren'Py source for behavior; the browser's sample state is not game logic or balance.
+
+Inspect and reuse FightSystemRuntime.rpy, FightScreen.rpy, the existing main_ui layout, Player.rpy, canonical equipment/supply definitions, enemy templates and action labels. Give a concise reuse/gap summary, then carry out a scoped screen integration through the existing owners. Preserve the normal room/dialog layout and encounter return flow. Do not introduce a second combat engine or duplicate inventory/resource state.
+
+Preserve the current energy-to-Strength display mapping. Do not show dog loyalty or placeholder companion rows as real stamina. The current ranged weapon is one rifle-crossbow with two ammo modes; do not silently create a second weapon. The knife and any missing moves/items need explicit content work. The vibranium ring has no working combat power here.
+
+Treat real death, enemy-first initiative, per-enemy moves/vulnerabilities, gunshot group reactions, independent melee motion, loot and XP as tracked mechanics requirements. Check what exists before changing it. Ordinary defeat currently restores 1 HP, and action results already apply costs/damage/rewards. A new animation must never apply them again. Do not declare these mechanics finished because a preview button or caption illustrates them.
+
+Keep confirmed requirements separate from proposed defaults and unresolved decisions. Resolve routine implementation details from current source and conventions; ask only about a decision that would materially change the game's intended rules or story. Use actual arsenal/lore, not the generic weapons from early sketches.
+
+Verify the focused changes with relevant tests and Ren'Py lint/playtesting when available. Existing tests that pin the old combat layout may need targeted updates; preserve ownership and return-flow coverage. Report changed files, working in-game behavior, checks actually run, missing production art, and remaining mechanics. Do not claim browser/source-only checks are a Ren'Py playtest.

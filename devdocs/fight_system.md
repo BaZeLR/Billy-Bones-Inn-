@@ -1,5 +1,9 @@
 # Fight System Design
 
+> **Historical design reference — superseded for implementation guidance.**
+> This document predates the current class-owned fight/hunt runtime. Its global variables, Windows paths, supply mirrors and screen-layout proposals must not be copied into new work.
+> Use [the active devdocs index](README.md), [the first-person combat handoff](first_person_combat/README.md), and [its verified code map](first_person_combat/EXISTING_CODE_MAP.md). The original design is retained below as historical context; it does not describe all current behavior.
+
 ## Goal
 
 This document defines the next combat module for the Inn project without replacing existing story logic.
@@ -1120,4 +1124,5 @@ Final intended model:
 - hunting unlocks at exploration level two (`> 50`)
 - animals have defined loot tables
 - combat remains modular and screen-driven, not embedded into ad hoc scene logic
+
 

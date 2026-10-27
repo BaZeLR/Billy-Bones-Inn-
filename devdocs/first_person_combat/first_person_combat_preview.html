@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Billy Bones Inn — First-person encounter reference</title>
+  <style>
+    :root { color-scheme:dark; --ink:#e7dfcd; --dim:#b2ac9a; --muted:#7e8376; --brass:#bea16d; --brass-light:#e0c48e; --line:#6a583b; --surface:#131611; --leather:#231e17; --health:#b96651; --strength:#b6a263; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:#0b100d; font-family:"Segoe UI",system-ui,sans-serif; font-size:14px; line-height:1.45; }
+    button,input,select { font:inherit; }
+    button { color:inherit; }
+    button:focus-visible,a:focus-visible,input:focus-visible { outline:2px solid var(--brass-light); outline-offset:4px; }
+    button:disabled { cursor:default; }
+    button:not(:disabled) { cursor:pointer; }
+    a { color:var(--brass-light); text-underline-offset:3px; }
+    [hidden] { display:none!important; }
+    .page { max-width:1344px; margin:0 auto; padding:32px 28px 42px; }
+    .page-head { display:flex; justify-content:space-between; align-items:flex-end; gap:24px; padding:0 0 22px; }
+    .eyebrow { margin:0 0 8px; font-size:11px; letter-spacing:.19em; text-transform:uppercase; color:var(--brass); }
+    h1 { margin:0; font:400 clamp(27px,3.1vw,42px)/1.12 Georgia,serif; letter-spacing:-.02em; }
+    .page-head .subhead { margin:9px 0 0; color:var(--dim); font-size:13px; }
+    .reference-tag { flex:none; margin-bottom:4px; text-align:right; font-size:11px; color:var(--dim); }
+    .reference-tag strong { display:block; color:var(--brass-light); font-size:10px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; margin-bottom:3px; }
+    .preview-toolbar { display:flex; flex-wrap:wrap; gap:12px 22px; align-items:center; padding:11px 0; border-top:1px solid #3d3e30; }
+    .mode-tabs { display:flex; border:1px solid #5b503a; border-radius:3px; padding:3px; background:#161b15; }
+    .mode-tab { border:0; background:transparent; min-width:75px; padding:7px 16px; text-transform:uppercase; letter-spacing:.12em; font-size:11px; border-radius:1px; color:var(--dim); }
+    .mode-tab[aria-selected="true"] { background:#b39662; color:#171a12; }
+    .scene-picker { display:flex; gap:4px; flex-wrap:wrap; }
+    .scene-choice { border:0; background:transparent; color:var(--dim); padding:8px 12px; font-size:12px; border-bottom:1px solid transparent; }
+    .scene-choice[aria-pressed="true"] { color:var(--brass-light); border-color:var(--brass); }
+    .companion-switch { display:flex; gap:8px; align-items:center; margin-left:auto; font-size:12px; color:var(--dim); padding:6px 0; }
+    .companion-switch input { accent-color:var(--brass); width:16px; height:16px; margin:0; }
+    .screen { position:relative; height:680px; isolation:isolate; overflow:hidden; border:1px solid #6d5c3d; border-radius:5px; background:#0e1713 url("../../game/images/forest/small_clearing.png") center/cover; box-shadow:0 24px 70px #0008; }
+    .scene-world { position:absolute; inset:0; overflow:hidden; background:#0d1514; z-index:-3; transform:scale(1.001); will-change:transform; }
+    .scene-world img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 45%; }
+    .scene-world::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,#050b08b5 0%,#07100c08 23%,#070f0b00 55%,#070c08b3 82%,#0b100def 100%),linear-gradient(90deg,#060c0a85 0%,transparent 35%,transparent 65%,#050a0880 100%); }
+    .scene-grain { pointer-events:none; position:absolute; inset:0; z-index:-1; box-shadow:inset 0 0 90px #0008; }
+    .scene-meta { position:absolute; top:27px; left:30px; max-width:45%; text-shadow:0 2px 12px #000b; }
+    .location { margin:0 0 5px; color:#d0c5aa; text-transform:uppercase; letter-spacing:.2em; font-size:10px; }
+    .scene-meta h2 { margin:0; font:400 clamp(23px,2.9vw,36px)/1.12 Georgia,serif; color:#f3e9d2; }
+    .scene-intent { margin:9px 0 0; color:#c9c7b6; font-size:12px; max-width:260px; }
+    .turn-mark { position:absolute; top:28px; right:30px; padding:0 0 0 16px; border-left:1px solid #b3986680; text-align:right; text-shadow:0 2px 12px #000b; }
+    .turn-mark .turn-label { display:block; color:#c0b9a6; font-size:9px; text-transform:uppercase; letter-spacing:.17em; }
+    .turn-mark strong { display:block; font:400 18px Georgia,serif; color:#e0b79b; margin-top:4px; }
+    .turn-mark .turn-order { display:block; font-size:10px; color:#aaa995; margin-top:6px; }
+    .round-mark { position:absolute; top:28px; left:50%; transform:translateX(-50%); color:#c4b58c; font-size:10px; letter-spacing:.14em; text-transform:uppercase; opacity:.9; }
+    .target-layer { position:absolute; inset:0; pointer-events:none; }
+    .target { position:absolute; width:42px; height:42px; padding:0; transform:translate(-50%,-50%); border:1px solid #d6c693a3; background:#08110d38; border-radius:50%; color:#efe0b7; pointer-events:auto; box-shadow:0 0 0 5px #060b071f; transition:background .15s,border-color .15s; }
+    .target::before,.target::after { content:""; position:absolute; background:#e3cf9c; opacity:.8; }
+    .target::before { width:8px; height:1px; left:-5px; top:50%; box-shadow:42px 0 #e3cf9c; }
+    .target::after { width:1px; height:8px; left:50%; top:-5px; box-shadow:0 42px #e3cf9c; }
+    .target span { font:400 13px Georgia,serif; text-shadow:0 1px 3px #000; }
+    .target[aria-pressed="true"] { border-color:#f0d79c; background:#35291b8a; box-shadow:0 0 0 5px #d4ba7720,0 0 25px #0008; }
+    .target-caption { position:absolute; left:50%; top:52px; transform:translateX(-50%); font-size:10px; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:#eee0bb; padding:4px 7px; background:#10160fdc; border-radius:2px; pointer-events:none; }
+    .target:not([aria-pressed="true"]) .target-caption { display:none; }
+    .impact-layer { position:absolute; inset:0; pointer-events:none; opacity:0; z-index:1; }
+    .impact-layer.hurt { background:radial-gradient(ellipse at center,transparent 30%,#8d2c235e 100%); }
+    .impact-layer.guard { background:radial-gradient(ellipse at 50% 75%,#e0bd604d,transparent 56%); }
+    .impact-layer.strike { background:linear-gradient(128deg,transparent 30%,#c7d2bd18 45%,#e0dbad2c 46%,transparent 48%); }
+    .impact-number { position:absolute; left:50%; top:47%; transform:translate(-50%,-50%); font:400 44px Georgia,serif; color:#f4d0ad; opacity:0; text-shadow:0 2px 14px #000; pointer-events:none; }
+    .guard-line { position:absolute; left:35%; right:35%; top:65%; height:2px; background:#ead6a4; opacity:0; box-shadow:0 0 25px #ead6a4; transform:rotate(-12deg); pointer-events:none; }
+    .lower-readout { position:absolute; left:30px; bottom:127px; max-width:calc(50% - 135px); color:#c1baa6; }
+    .lower-readout .readout-title { font-size:9px; letter-spacing:.17em; text-transform:uppercase; color:#d0b77f; }
+    .lower-readout .readout-main { font:400 20px Georgia,serif; color:#eee2c6; margin-top:3px; }
+    .lower-readout .readout-sub { font-size:11px; margin-top:4px; }
+    .range-readout { position:absolute; right:30px; bottom:131px; text-align:right; color:#c6bda7; }
+    .range-readout .range-label { font-size:9px; text-transform:uppercase; letter-spacing:.16em; }
+    .range-readout strong { display:block; margin-top:4px; color:#eeddb7; font:400 20px Georgia,serif; }
+    .party-hud { position:absolute; width:0; height:0; bottom:97px; left:50%; z-index:3; }
+    .hero { position:absolute; width:136px; bottom:0; left:-68px; text-align:center; }
+    .portrait { border-radius:50%; padding:3px; border:1px solid #c9a76c; background:linear-gradient(145deg,#4d3c27,#141a13 65%); box-shadow:0 0 0 4px #0c130dbc,0 5px 22px #000b; display:block; margin:0 auto; }
+    .hero .portrait { width:79px; height:79px; }
+    .portrait:focus-visible { outline-offset:6px; }
+    .player-face { display:block; width:100%; height:100%; border-radius:50%; background-image:url("../../game/images/general/player_card_cuirass_axe.png"); background-size:360% auto; background-position:53% 10%; box-shadow:inset 0 0 9px #0009; }
+    .hero-name { margin:7px 0 5px; font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:#dbc89f; text-shadow:0 1px 5px #000; }
+    .vital { margin-top:5px; padding:0 6px; }
+    .vital-label { display:flex; justify-content:space-between; font-size:10px; color:#ded8c6; text-shadow:0 1px 4px #000; margin-bottom:3px; }
+    .vital-track { height:4px; background:#060b08bd; border-radius:3px; overflow:hidden; }
+    .vital-fill { height:100%; background:var(--health); width:68%; }
+    .vital.energy .vital-fill { background:var(--strength); width:54%; }
+    .companion { position:absolute; width:72px; left:-168px; bottom:35px; text-align:center; }
+    .companion .portrait { width:57px; height:57px; border-color:#9d8960; }
+    .dog-face { display:block; width:100%; height:100%; border-radius:50%; background-image:url("../../game/images/dog/dog.png"); background-size:210% auto; background-position:50% 31%; }
+    .companion-name { color:#d5c59d; font-size:10px; margin-top:7px; }
+    .companion-status { color:#a7b69c; font-size:9px; letter-spacing:.08em; text-transform:uppercase; margin-top:3px; }
+    .equipment-bar { position:absolute; bottom:0; left:0; right:0; min-height:83px; display:grid; grid-template-columns:1fr 1.04fr 1.5fr .9fr 1fr 1fr 1fr .7fr; background:linear-gradient(180deg,#24241bfa,#141811fe); border-top:1px solid #8c7147; padding:7px 9px 8px; gap:5px; z-index:4; }
+    .slot { position:relative; width:100%; min-width:0; border:1px solid #69604865; border-radius:2px; background:linear-gradient(135deg,#302a207a,#1017109c); color:#d3cbb6; padding:9px 4px 7px; text-align:center; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:3px; box-shadow:inset 0 1px #ffffff05; }
+    .slot:hover:not(:disabled) { background:#393020; border-color:#a28a57; }
+    .slot[aria-pressed="true"] { border-color:#c6a46b; background:linear-gradient(180deg,#51432b,#252a1a); color:#f3e1b9; box-shadow:inset 0 2px #c7a76d; }
+    .slot-label { font:400 14px Georgia,serif; white-space:nowrap; }
+    .slot-sub { font-size:9px; letter-spacing:.06em; text-transform:uppercase; color:#9a9b85; }
+    .slot[aria-pressed="true"] .slot-sub { color:#c1c49c; }
+    .slot-key { position:absolute; top:4px; left:6px; font-size:8px; color:#8a8e77; }
+    .slot-count { position:absolute; top:4px; right:6px; font-size:10px; color:#d7c69b; }
+    .slot:disabled { color:#8a8c7a; opacity:.58; background:#131a14; }
+    .slot:disabled .slot-sub { color:#7f8475; }
+    .hybrid-cell { min-width:0; display:flex; flex-direction:column; gap:3px; }
+    .hybrid-cell .slot { padding:6px 3px 5px; flex:1; }
+    .hybrid-cell .slot-label { font-size:13px; }
+    .ammo-modes { display:grid; grid-template-columns:1fr 1fr; gap:3px; }
+    .ammo-mode { border:1px solid #5f563d80; border-radius:1px; padding:3px 2px; background:#121a12; font-size:9px; color:#a7ad98; white-space:nowrap; }
+    .ammo-mode[aria-pressed="true"] { background:#55472d; color:#efdcaf; border-color:#b1935d; }
+    .reference-controls { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 24px; padding:15px 0 13px; }
+    .selection-note { color:#bcb8a5; font-size:12px; margin:0; flex:1 1 360px; min-height:18px; }
+    .selection-note strong { color:var(--brass-light); font-weight:500; }
+    .motion-buttons { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
+    .motion-buttons .control-label { font-size:10px; color:#929a87; margin-right:6px; text-transform:uppercase; letter-spacing:.08em; }
+    .motion-button { background:#172015; border:1px solid #4e573f; color:#c7c9b1; padding:7px 10px; font-size:11px; border-radius:3px; }
+    .motion-button:hover:not(:disabled) { color:#efe1bd; border-color:#aa905e; }
+    .motion-button:disabled { opacity:.45; }
+    .example-line { display:flex; flex-wrap:wrap; gap:8px 18px; color:#8e9785; font-size:11px; padding:0 0 20px; border-bottom:1px solid #373f30; }
+    .example-line span::before { content:"◆"; color:#8f7d51; font-size:7px; margin-right:7px; vertical-align:1px; }
+    .design-notes { padding:23px 0 0; }
+    .design-notes h2 { margin:0 0 13px; font:400 22px Georgia,serif; color:#d6c9ab; }
+    .note-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:25px; }
+    .note-grid section { min-width:0; }
+    .note-grid h3 { margin:0 0 7px; font-size:11px; color:#c4ad7e; font-weight:500; text-transform:uppercase; letter-spacing:.09em; }
+    .note-grid p { margin:0 0 8px; font-size:12px; color:#aeb6a2; line-height:1.55; }
+    .note-grid code { color:#d7cfba; font-size:11px; overflow-wrap:anywhere; }
+    .source-line { color:#7e8977; font-size:11px; margin:18px 0 0; overflow-wrap:anywhere; }
+    .source-line code { color:#a7ad99; }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media(min-width:1440px) { .screen { height:710px; } }
+    @media(max-width:1000px) { .page { padding:24px 18px 32px; } .screen { height:620px; } .slot-label { font-size:12px; } .slot-sub { font-size:8px; } .slot-key { display:none; } .lower-readout { max-width:calc(50% - 178px); } .lower-readout .readout-main { font-size:17px; } }
+    @media(max-width:720px) { .page-head { align-items:flex-start; gap:12px; } .reference-tag { display:none; } .preview-toolbar { gap:10px 13px; } .companion-switch { margin-left:auto; } .scene-picker { order:3; width:100%; } .screen { height:650px; } .scene-meta { top:20px; left:19px; max-width:56%; } .scene-meta h2 { font-size:27px; } .turn-mark { right:18px; top:21px; padding-left:10px; } .turn-mark strong { font-size:15px; } .round-mark { display:none; } .scene-intent { max-width:200px; font-size:11px; } .equipment-bar { grid-template-columns:1fr 1fr 1.4fr 1fr; grid-template-rows:78px 66px; min-height:161px; padding:6px; gap:5px; } .party-hud { bottom:174px; } .hero .portrait { width:73px; height:73px; } .companion { left:-146px; bottom:34px; } .lower-readout { left:18px; bottom:201px; max-width:calc(50% - 165px); } .lower-readout .readout-main { font-size:16px; } .lower-readout .readout-sub { display:none; } .range-readout { right:18px; bottom:203px; } .range-readout strong { font-size:17px; } .slot-label { font-size:13px; } .slot-sub { font-size:9px; } .note-grid { grid-template-columns:1fr; gap:14px; } .motion-buttons { width:100%; } }
+    @media(max-width:480px) { .page { padding:18px 10px 28px; } h1 { font-size:28px; } .page-head .subhead { font-size:12px; } .page-head { padding-bottom:17px; } .mode-tab { min-width:66px; padding:7px 12px; } .companion-switch { font-size:11px; } .scene-choice { padding:7px 10px; } .screen { height:620px; } .scene-meta { top:17px; left:14px; max-width:58%; } .scene-meta h2 { font-size:24px; } .location { font-size:9px; letter-spacing:.14em; } .scene-intent { max-width:160px; line-height:1.4; } .turn-mark { right:13px; top:17px; max-width:33%; border-left:0; padding-left:0; } .turn-mark strong { font-size:14px; } .turn-mark .turn-label { font-size:8px; } .turn-mark .turn-order { font-size:9px; } .lower-readout { display:none; } .range-readout { right:14px; bottom:208px; } .range-readout .range-label { font-size:8px; } .range-readout strong { font-size:15px; } .hero { width:124px; left:-62px; } .hero .portrait { width:66px; height:66px; } .vital-label { font-size:10px; } .companion { left:-130px; width:61px; bottom:29px; } .companion .portrait { width:48px; height:48px; } .target { width:36px; height:36px; } .target::before { box-shadow:36px 0 #e3cf9c; } .target::after { box-shadow:0 36px #e3cf9c; } .target-caption { font-size:9px; top:-28px; } .slot-label { font-size:12px; white-space:normal; line-height:1.1; } .hybrid-cell .slot-sub { font-size:7px; letter-spacing:.02em; } .hybrid-cell .slot-label { font-size:11px; } .ammo-mode { font-size:8px; } .slot-count { font-size:9px; } .motion-button { min-height:39px; } .reference-controls { padding-top:12px; } .motion-buttons .control-label { width:100%; margin-bottom:2px; } }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="page-head">
+      <div><p class="eyebrow">Billy Bones Inn · field encounters</p><h1>First-person combat &amp; hunting</h1><p class="subhead">A scene-led interface with a compact party and equipment HUD.</p></div>
+      <div class="reference-tag"><strong>Design reference</strong>Existing art · sample values · no game integration</div>
+    </header>
+
+    <div class="preview-toolbar" aria-label="Preview configuration">
+      <div class="mode-tabs" role="tablist" aria-label="Encounter type"><button class="mode-tab" type="button" role="tab" id="fight-tab" aria-controls="encounter-screen" aria-selected="true" data-mode="fight">Fight</button><button class="mode-tab" type="button" role="tab" id="hunt-tab" tabindex="-1" aria-controls="encounter-screen" aria-selected="false" data-mode="hunt">Hunt</button></div>
+      <div class="scene-picker" role="group" aria-label="Example scene"><button class="scene-choice" type="button" data-scene="wolf" aria-pressed="true">Wolf</button><button class="scene-choice" type="button" data-scene="bear" aria-pressed="false">Bear</button><button class="scene-choice" type="button" data-scene="boars" aria-pressed="false">Boars</button><button class="scene-choice" type="button" data-scene="thug" aria-pressed="false">Thug</button></div>
+      <label class="companion-switch"><input id="dog-present" type="checkbox">Dog present</label>
+    </div>
+
+    <section class="screen" id="encounter-screen" role="tabpanel" aria-labelledby="fight-tab">
+      <div class="scene-world" id="scene-world"><img id="scene-art" src="../../game/images/hunt/lonely_wolf_attack.png" alt="Existing project illustration of a wolf lunging along a forest path"></div>
+      <div class="scene-grain" aria-hidden="true"></div>
+      <div class="scene-meta"><p class="location" id="scene-location">Forest path</p><h2 id="scene-name">Lone wolf</h2><p class="scene-intent" id="scene-intent">Teeth bared. Closing fast.</p></div>
+      <span class="round-mark" id="round-mark">Round I</span>
+      <div class="turn-mark"><span class="turn-label" id="turn-label">Opening initiative</span><strong id="opening-move">Wolf opens</strong><span class="turn-order" id="turn-order">Wolf › You</span></div>
+      <div class="target-layer" id="targets" role="group" aria-label="Select an example target"></div>
+      <div class="impact-layer" id="impact-layer" aria-hidden="true"></div><span class="impact-number" id="impact-number" aria-hidden="true"></span><div class="guard-line" id="guard-line" aria-hidden="true"></div>
+
+      <div class="lower-readout"><div class="readout-title" id="gear-category">Melee weapon</div><div class="readout-main" id="gear-name">Old axe</div><div class="readout-sub" id="gear-description">Heavy commitment. Keep a little strength in reserve.</div></div>
+      <div class="range-readout"><span class="range-label">Selected target</span><strong id="target-range">Close</strong></div>
+      <div class="party-hud" aria-label="Party status">
+        <div class="companion" id="dog-companion" hidden><button class="portrait" id="dog-portrait" type="button" aria-label="Inspect dog companion example"><span class="dog-face" role="img" aria-label="Dog portrait from project artwork"></span></button><div class="companion-name">Dog</div><div class="companion-status">Ready</div></div>
+        <div class="hero"><button class="portrait" id="player-portrait" type="button" aria-label="Inspect player example condition"><span class="player-face" role="img" aria-label="Player portrait from the cuirass and axe character artwork"></span></button><div class="hero-name">You</div><div class="vital"><div class="vital-label"><span>Health</span><span id="health-text">68 / 100</span></div><div class="vital-track" role="meter" id="health-meter" aria-label="Example player health" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"><div class="vital-fill" id="health-fill"></div></div></div><div class="vital energy"><div class="vital-label"><span>Strength</span><span id="strength-text">54 / 100</span></div><div class="vital-track" role="meter" id="strength-meter" aria-label="Example player remaining strength" aria-valuenow="54" aria-valuemin="0" aria-valuemax="100"><div class="vital-fill" id="strength-fill"></div></div></div></div>
+      </div>
+
+      <div class="equipment-bar" role="group" aria-label="Equipment and quick items">
+        <button class="slot" type="button" data-gear="cuirass" aria-pressed="false"><span class="slot-key">I</span><span class="slot-label">Cuirass</span><span class="slot-sub">Worn armor</span></button>
+        <button class="slot" type="button" data-gear="axe" aria-pressed="true"><span class="slot-key">II</span><span class="slot-label">Old axe</span><span class="slot-sub">In hand</span></button>
+        <div class="hybrid-cell"><button class="slot" type="button" data-gear="hybrid" aria-pressed="false"><span class="slot-label">Hunter rifle</span><span class="slot-sub">One hybrid weapon</span></button><div class="ammo-modes" role="group" aria-label="Hunter rifle ammunition mode"><button class="ammo-mode" type="button" data-ammo="arrows" aria-pressed="true">Arrow · 6</button><button class="ammo-mode" type="button" data-ammo="droplets" aria-pressed="false">Shot · 3</button></div></div>
+        <button class="slot" type="button" data-gear="fists" aria-pressed="false"><span class="slot-key">III</span><span class="slot-label">Fists</span><span class="slot-sub">Unarmed</span></button>
+        <button class="slot" type="button" disabled aria-label="Hunting knife is an unintegrated concept"><span class="slot-label">Hunting knife</span><span class="slot-sub">Concept</span></button>
+        <button class="slot" type="button" data-gear="fire" aria-pressed="false"><span class="slot-count">×1</span><span class="slot-label">Fire bottle</span><span class="slot-sub">Quick item</span></button>
+        <button class="slot" type="button" data-gear="bees" aria-pressed="false"><span class="slot-count">×1</span><span class="slot-label">Bees jar</span><span class="slot-sub">Quick item</span></button>
+        <button class="slot" type="button" disabled aria-label="Ring inactive"><span class="slot-label">Ring</span><span class="slot-sub">Inactive</span></button>
+      </div>
+    </section>
+
+    <div class="reference-controls"><p class="selection-note" id="selection-note" aria-live="polite"><strong>Old axe selected.</strong> Inspect gear or change the encounter above.</p><div class="motion-buttons" role="group" aria-label="Predetermined visual examples"><span class="control-label">Impact examples</span><button class="motion-button" type="button" data-impact="hurt">Incoming hit</button><button class="motion-button" type="button" data-impact="guard">Guard</button><button class="motion-button" type="button" data-impact="strike">Player strike</button></div></div>
+    <div class="example-line"><span>All values, range and initiative are examples</span><span>Impacts reset to the same starting values</span><span>Scene framing, not independent limb animation</span></div>
+
+    <section class="design-notes" aria-labelledby="design-notes-title"><h2 id="design-notes-title">What this reference establishes</h2><div class="note-grid">
+      <section><h3>Screen and behavior</h3><p>The illustration carries the encounter. The player stays centered at the bottom; an explicitly present companion sits beside him. Target markers, gear selection and the two ammunition modes are local preview controls.</p><p>The impact buttons are fixed, silent composition examples. They briefly move the scene and update sample bars while the HUD stays still. They do not resolve combat, consume inventory, or promise a successful defense.</p></section>
+      <section><h3>Existing data and proposed rules</h3><p>Health corresponds to <code>player.condition.health</code>. Strength preserves the existing <em>«Силы»</em> meaning of <code>player.condition.energy</code>; it is not a new stat.</p><p>The existing <code>rusty_hunter_rifle_001</code> is one hybrid weapon with <code>arrows</code> and <code>droplets</code> modes. The knife remains an unintegrated concept; the ring is inactive. Ammo counts are illustrative; real shot loading also checks powder. The dog receives a Ready label because loyalty must not be presented as stamina.</p><p>Initiative, lethal defeat and the proposed tactical matchups require game implementation. The existing one-HP defeat behavior is unchanged.</p></section>
+      <section><h3>Art required for production</h3><p>These are existing opaque scene illustrations, including the whole background. Cropping and restrained zoom establish composition; they cannot move a wolf’s limbs independently or animate separate pack members.</p><p>Production melee still needs foreground hands and equipment poses, consistent enemy action and recoil frames, contact effects, and appropriately sourced companion portraits. Magic and howl animations are future additions.</p></section>
+    </div><p class="source-line">Existing images: <code>game/images/hunt/lonely_wolf_attack.png</code>, <code>hunt/bear.png</code>, <code>hunt/boars.png</code>, <code>fight/thug.png</code>, <code>forest/small_clearing.png</code>, <code>general/player_card_cuirass_axe.png</code>, <code>dog/dog.png</code>. No new binary art is embedded in this reference.</p></section>
+  </main>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = id => document.getElementById(id);
+      const image = $('scene-art'), world = $('scene-world'), targetLayer = $('targets');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const assetRoot = '../../game/images/';
+      const scenes = {
+        wolf: { asset:'hunt/lonely_wolf_attack.png', width:1024, height:1536, position:[.5,.45], place:'Forest path', title:'Lone wolf', intent:'Teeth bared. Closing fast.', range:'Close', opener:'Wolf opens', order:'Wolf › You', alt:'Existing project illustration of a wolf lunging along a forest path', targets:[{name:'Lone wolf',u:.53,v:.48}] },
+        bear: { asset:'hunt/bear.png', width:1024, height:1536, position:[.5,.18], place:'Forest stream', title:'Brown bear', intent:'A warning roar. It holds the path.', range:'Close', opener:'Bear opens', order:'Bear › You', alt:'Existing project illustration of a roaring brown bear beside a forest stream', targets:[{name:'Brown bear',u:.54,v:.27}] },
+        boars: { asset:'hunt/boars.png', width:1536, height:1024, position:[.5,.5], place:'Watering place', title:'Boars at the water', intent:'Choose your approach before they scatter.', range:'Far', opener:'Your opening', order:'Observe › Approach › Aim', alt:'Existing landscape illustration of a group of boars at a moonlit watering place', targets:[{name:'Large boar',u:.32,v:.54},{name:'Rear boar',u:.49,v:.49},{name:'Right boar',u:.65,v:.56}] },
+        thug: { asset:'fight/thug.png', width:1086, height:1448, position:[.5,.06], place:'Town alley', title:'Roadside thug', intent:'Cudgel low. Watching your hands.', range:'Close', opener:'Thug opens', order:'Thug › You', alt:'Existing project illustration of an armed thug in a lantern-lit alley', targets:[{name:'Thug',u:.53,v:.24}] }
+      };
+      const gear = {
+        cuirass:{title:'Worn cuirass',category:'Armor',description:'Protection and burden belong in the encounter rules.',note:'Cuirass inspected. Use the existing leather cuirass and armor rules; mid-fight armor changes are not defined here.'},
+        axe:{title:'Old axe',category:'Melee weapon',description:'Heavy commitment. Keep a little strength in reserve.',note:'Old axe selected. Damage, recovery and strength costs are balancing proposals.'},
+        hybrid:{title:'Hunter rifle',category:'Hybrid ranged weapon',description:'Choose arrow or powder-shot mode.',note:'Hunter rifle selected. Arrow and shot are modes of one existing hybrid item.'},
+        fists:{title:'Bare hands',category:'Unarmed',description:'Close reach. Equipment changes the odds.',note:'Fists selected. This preview does not calculate an unarmed matchup.'},
+        fire:{title:'Fire bottle',category:'Quick item',description:'A tactical opportunity, with one bottle to spend.',note:'Fire bottle inspected. Area denial and enemy reactions remain proposed mechanics.'},
+        bees:{title:'Bees jar',category:'Quick item',description:'Disrupt a susceptible enemy at the right moment.',note:'Bees jar inspected. Existing effects use the bees_bomb supply; new susceptibility or duration changes need explicit rules.'}
+      };
+      const state = {mode:'fight',scene:'wolf',target:0,gear:'axe',ammo:'arrows',busy:false};
+      let animations=[], motionRun=0, contactTimer=null;
+      function note(text) { $('selection-note').textContent=text; }
+      function setVitals(health=68,strength=54) {
+        $('health-text').textContent=health+' / 100';$('strength-text').textContent=strength+' / 100';
+        $('health-fill').style.width=health+'%';$('strength-fill').style.width=strength+'%';
+        $('health-meter').setAttribute('aria-valuenow',String(health));$('strength-meter').setAttribute('aria-valuenow',String(strength));
+      }
+      function stopMotion() {
+        motionRun+=1; if(contactTimer!==null){clearTimeout(contactTimer);contactTimer=null;}
+        animations.forEach(a=>a.cancel());animations=[];state.busy=false;
+        document.querySelectorAll('[data-impact]').forEach(b=>b.disabled=false);
+        world.style.transform='';$('impact-layer').style.opacity='0';$('impact-number').style.opacity='0';$('guard-line').style.opacity='0';
+      }
+      function positionTargets() {
+        const scene=scenes[state.scene],r=image.getBoundingClientRect();if(!r.width||!r.height)return;
+        const scale=Math.max(r.width/scene.width,r.height/scene.height),w=scene.width*scale,h=scene.height*scale;
+        const ox=(w-r.width)*scene.position[0],oy=(h-r.height)*scene.position[1];
+        targetLayer.querySelectorAll('.target').forEach((button,index)=>{
+          const point=scene.targets[index], x=Math.max(26,Math.min(r.width-26,point.u*w-ox));
+          button.style.left=(x/r.width*100)+'%';button.style.top=((point.v*h-oy)/r.height*100)+'%';
+          const caption=button.querySelector('.target-caption');
+          caption.style.left=x<75?'0':x>r.width-75?'auto':'50%';
+          caption.style.right=x>r.width-75?'0':'auto';
+          caption.style.transform=x<75||x>r.width-75?'none':'translateX(-50%)';
+        });
+      }
+      function selectTarget(index) {
+        state.target=index;targetLayer.querySelectorAll('.target').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+        note(scenes[state.scene].targets[index].name+' selected. The marker changes target focus; the source remains one opaque scene image.');
+      }
+      function setScene(name) {
+        stopMotion();setVitals();state.scene=name;state.target=0;const scene=scenes[name];
+        image.src=assetRoot+scene.asset;image.alt=scene.alt;image.style.objectPosition=scene.position.map(v=>(v*100)+'%').join(' ');
+        $('scene-location').textContent=scene.place;$('scene-name').textContent=scene.title;$('scene-intent').textContent=scene.intent;
+        $('target-range').textContent=scene.range;$('opening-move').textContent=scene.opener;$('turn-order').textContent=scene.order;
+        $('round-mark').textContent=state.mode==='hunt'?'The approach':'Round I';$('turn-label').textContent=state.mode==='hunt'?'Opening opportunity':'Opening initiative';
+        document.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===name)));
+        targetLayer.replaceChildren();scene.targets.forEach((target,index)=>{
+          const b=document.createElement('button');b.type='button';b.className='target';b.setAttribute('aria-label','Select '+target.name);b.setAttribute('aria-pressed',String(index===0));
+          const number=document.createElement('span');number.textContent=scene.targets.length>1?String(index+1):'•';number.setAttribute('aria-hidden','true');b.append(number);
+          const caption=document.createElement('span');caption.className='target-caption';caption.textContent=target.name;b.append(caption);b.addEventListener('click',()=>selectTarget(index));targetLayer.append(b);
+        });positionTargets();note(scene.title+' · '+(state.mode==='hunt'?'hunting':'fighting')+' composition. Turn order, range and values are illustrative.');
+      }
+      function setMode(mode) {
+        state.mode=mode;document.querySelectorAll('[data-mode]').forEach(b=>{const active=b.dataset.mode===mode;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});
+        $('encounter-screen').setAttribute('aria-labelledby',mode+'-tab');setScene(mode==='hunt'?'boars':'wolf');
+      }
+      function selectGear(name) {
+        state.gear=name;document.querySelectorAll('[data-gear]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gear===name)));
+        const item=gear[name];$('gear-category').textContent=item.category;$('gear-name').textContent=item.title;
+        $('gear-description').textContent=name==='hybrid'?(state.ammo==='arrows'?'Arrow mode · 6 example arrows':'Powder-shot mode · 3 example charges'):item.description;note(item.note);
+      }
+      function selectAmmo(mode) {
+        state.ammo=mode;document.querySelectorAll('[data-ammo]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ammo===mode)));selectGear('hybrid');
+        note((mode==='arrows'?'Arrow':'Powder-shot')+' mode selected on the same hunter rifle. Ammunition counts are examples.');
+      }
+      function animate(el,frames,options) {const a=el.animate(frames,options);animations.push(a);return a;}
+      async function showImpact(kind) {
+        if(state.busy)return;stopMotion();setVitals();state.busy=true;const run=motionRun;document.querySelectorAll('[data-impact]').forEach(b=>b.disabled=true);
+        const layer=$('impact-layer'),number=$('impact-number');layer.className='impact-layer '+kind;
+        const result=()=>{if(kind==='hurt'){setVitals(52,54);note('Incoming-hit example: −16 health. The scene reacts; the portrait and equipment stay steady.');}else if(kind==='guard'){setVitals(68,42);note('Guard example: −12 strength. This fixed visual outcome is not a guaranteed defense rule.');}else{setVitals(68,46);note('Player-strike example: −18 shown at the target and −8 strength. No combat or inventory calculation runs.');}};
+        if(reduced.matches||typeof world.animate!=='function'){result();state.busy=false;document.querySelectorAll('[data-impact]').forEach(b=>b.disabled=false);return;}
+        try {
+          const frames=kind==='hurt'?[{transform:'scale(1.001)'},{transform:'scale(1.035) translateY(3px)',offset:.3},{transform:'scale(1.018) translate(-3px,2px)',offset:.42},{transform:'scale(1.001)'}]:kind==='guard'?[{transform:'scale(1.001)'},{transform:'scale(1.018) translateY(1px)',offset:.38},{transform:'scale(1.001)'}]:[{transform:'scale(1.001)'},{transform:'scale(1.025) translateX(-2px)',offset:.3},{transform:'scale(1.001)'}];
+          const motion=animate(world,frames,{duration:650,easing:'ease-out'});
+          animate(layer,[{opacity:0},{opacity:kind==='hurt'?.9:.7,offset:.32},{opacity:0}],{duration:650,easing:'ease-out'});
+          if(kind==='strike'){const marker=targetLayer.querySelector('[aria-pressed="true"]');number.style.left=marker.style.left;number.style.top=marker.style.top;number.textContent='−18';animate(number,[{opacity:0,transform:'translate(-50%,-20%)'},{opacity:1,transform:'translate(-50%,-50%)',offset:.35},{opacity:0,transform:'translate(-50%,-85%)'}],{duration:800,easing:'ease-out'});}
+          if(kind==='guard')animate($('guard-line'),[{opacity:0,transform:'translateY(14px) rotate(-12deg)'},{opacity:.8,transform:'translateY(0) rotate(-12deg)',offset:.3},{opacity:0,transform:'translateY(3px) rotate(-12deg)'}],{duration:650,easing:'ease-out'});
+          contactTimer=setTimeout(()=>{contactTimer=null;if(run===motionRun)result();},210);
+          await Promise.all(animations.map(a=>a.finished));
+        } catch(error) { if(error.name!=='AbortError')note('Motion unavailable in this browser. The selection reference remains usable.'); }
+        finally {if(run===motionRun){if(contactTimer!==null){clearTimeout(contactTimer);contactTimer=null;}state.busy=false;document.querySelectorAll('[data-impact]').forEach(b=>b.disabled=false);}}
+      }
+      document.querySelectorAll('[data-mode]').forEach(b=>{b.addEventListener('click',()=>setMode(b.dataset.mode));b.addEventListener('keydown',event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const mode=event.key==='Home'?'fight':event.key==='End'?'hunt':state.mode==='fight'?'hunt':'fight';setMode(mode);$(mode+'-tab').focus();});});
+      document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>setScene(b.dataset.scene)));
+      document.querySelectorAll('[data-gear]').forEach(b=>b.addEventListener('click',()=>selectGear(b.dataset.gear)));
+      document.querySelectorAll('[data-ammo]').forEach(b=>b.addEventListener('click',()=>selectAmmo(b.dataset.ammo)));
+      document.querySelectorAll('[data-impact]').forEach(b=>b.addEventListener('click',()=>showImpact(b.dataset.impact)));
+      $('dog-present').addEventListener('change',event=>{$('dog-companion').hidden=!event.target.checked;note(event.target.checked?'Dog companion shown. Ready is a presentation example; loyalty is not used as strength.':'Companion hidden. The player portrait remains centered.');});
+      $('player-portrait').addEventListener('click',()=>note('Player condition: sample Health and Strength values. Strength maps to existing energy / «Силы».'));
+      $('dog-portrait').addEventListener('click',()=>note('Dog companion example. No canine health or strength values are invented here.'));
+      image.addEventListener('load',positionTargets);
+      image.addEventListener('error',()=>note('Scene artwork could not load. Open this file inside the repository so ../../game/images/ resolves.'));
+      new ResizeObserver(positionTargets).observe(image);
+      reduced.addEventListener('change',()=>{if(reduced.matches)stopMotion();});
+      setScene('wolf');
+    })();
+  </script>
+</body>
+</html>

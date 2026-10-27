@@ -1,3 +1,8 @@
+# Historical draft; not an implementation template for new work.
+# Use devdocs/README.md and devdocs/first_person_combat/README.md for current
+# architecture/design guidance, and first_person_combat/EXISTING_CODE_MAP.md
+# for the verified runtime. Do not create a parallel enemy model from this draft.
+#
 # Draft only. This file is not loaded by Ren'Py because it lives under devdocs.
 # Purpose: enemy / hunt animal blueprint for combat-spawn definitions.
 #
@@ -320,3 +325,4 @@ init python:
         "town_fightable": ["street_crook", "street_thief", "patrol_guard"],
         "draft_bandits": ["forest_bandit"],
     }
+

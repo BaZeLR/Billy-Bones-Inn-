@@ -33,10 +33,17 @@ Use these as implementation authority:
 - `PROJECT_MAP_AND_DEPENDENCIES.md`
 - `RENpy_ENGINE_PROJECT_KNOWLEDGE_BASE.md`
 
+## Active Feature Design Handoffs
+
+- [First-person combat and hunting](first_person_combat/README.md): the user's screen and gameplay requirements, an interactive visual reference, and a source map against the current fight/hunt runtime. Read this for the requested combat redesign; retain the owner/template architecture above.
+
 ## Reference Only
 
 Historical audits, old port plans, TXT/QSP extraction notes, and `characters/full_logic/*` files are not architecture. Use them only to recover story content, original text, or a past bug note. When they mention old names like `AmandaVar`, `MelissaVar`, `GeorgettVar`, `Friends[...]`, or time slots, port that meaning into the current owner class/event/item/room model.
 
+`fight_system.md` and `EnemyHuntV2Blueprint.rpy` are historical combat design references. Their old globals, paths and layout proposals do not override the current runtime or the first-person combat handoff.
+
 ## Cleanup Rule
 
 If a doc contradicts this index, update it, delete it, or mark it reference-only. Do not add a second parallel standard.
+
