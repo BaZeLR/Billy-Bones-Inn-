@@ -26,7 +26,11 @@ init python:
     def marketplace_action_items():
         items = list(rooms.get("MarketPlace").build_action_items())
         for room_exit in rooms.get("MarketPlace").visible_exits():
-            items.append(MenuItem(room_exit.label, movement_actions(room_exit.target, marketplace_exit_minutes(room_exit.target))))
+            items.append(MenuItem(
+                room_exit.label,
+                movement_actions(room_exit.target, marketplace_exit_minutes(room_exit.target)),
+                destination=room_exit.target,
+            ))
         return items
 
     MarketPlaceRoomDefinition = Room(
@@ -101,11 +105,11 @@ label MarketPlace:
         $ scene_runtime.location_text = scene_runtime.text
         $ scene_runtime.picture = "images/market/LocMarketPlace2.jpg" if 6 <= int(calendar_v2.hour or 0) < 18 else MARKETPLACE_CLOSED_PICTURE
         vscene scene_runtime.picture
-        $ main_ui_runtime.action_items = [MenuItem("Вернуться к трактиру", movement_actions("StreetTavern", navigation_group_travel_minutes()))]
+        $ main_ui_runtime.action_items = [MenuItem("Вернуться к трактиру", movement_actions("StreetTavern", navigation_group_travel_minutes()), destination="StreetTavern")]
         if marketplace_stocks_visible():
-            $ main_ui_runtime.action_items.insert(0, MenuItem("Подойти к караулке и колодкам", movement_actions("CityGuard", 10)))
+            $ main_ui_runtime.action_items.insert(0, MenuItem("Подойти к караулке и колодкам", movement_actions("CityGuard", 10), destination="CityGuard"))
         if marketplace_becky_home_visible():
-            $ main_ui_runtime.action_items.insert(0, MenuItem("Идти в гости в дом к вдове Блэнкеншип", movement_actions("BeckyHomeFront", 10)))
+            $ main_ui_runtime.action_items.insert(0, MenuItem("Идти в гости в дом к вдове Блэнкеншип", movement_actions("BeckyHomeFront", 10), destination="BeckyHomeFront"))
         while True:
             call screen main_ui
     elif not _market_room.is_open():
@@ -115,11 +119,11 @@ label MarketPlace:
         $ scene_runtime.location_text = scene_runtime.text
         $ scene_runtime.picture = "images/market/LocMarketPlace2.jpg" if 6 <= int(calendar_v2.hour or 0) < 18 else MARKETPLACE_CLOSED_PICTURE
         vscene scene_runtime.picture
-        $ main_ui_runtime.action_items = [MenuItem("Вернуться к трактиру", movement_actions("StreetTavern", navigation_group_travel_minutes()))]
+        $ main_ui_runtime.action_items = [MenuItem("Вернуться к трактиру", movement_actions("StreetTavern", navigation_group_travel_minutes()), destination="StreetTavern")]
         if marketplace_stocks_visible():
-            $ main_ui_runtime.action_items.insert(0, MenuItem("Подойти к караулке и колодкам", movement_actions("CityGuard", 10)))
+            $ main_ui_runtime.action_items.insert(0, MenuItem("Подойти к караулке и колодкам", movement_actions("CityGuard", 10), destination="CityGuard"))
         if marketplace_becky_home_visible():
-            $ main_ui_runtime.action_items.insert(0, MenuItem("Идти в гости в дом к вдове Блэнкеншип", movement_actions("BeckyHomeFront", 10)))
+            $ main_ui_runtime.action_items.insert(0, MenuItem("Идти в гости в дом к вдове Блэнкеншип", movement_actions("BeckyHomeFront", 10), destination="BeckyHomeFront"))
         while True:
             call screen main_ui
 

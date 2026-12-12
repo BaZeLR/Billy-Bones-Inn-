@@ -375,7 +375,8 @@ init -40 python:
             for ex in self.visible_exits():
                 items.append(MenuItem(
                     ex.label,
-                    movement_actions(ex.target, getattr(ex, "minutes_to_pass", 5))
+                    movement_actions(ex.target, getattr(ex, "minutes_to_pass", 5)),
+                    destination=ex.target,
                 ))
             return items
 

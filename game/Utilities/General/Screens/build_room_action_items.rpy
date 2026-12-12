@@ -21,7 +21,7 @@ init python:
         if hook == "jump" and target != "":
             return MenuItem(caption, Jump(target))
         if hook == "movement" and target != "":
-            return MenuItem(caption, movement_actions(target))
+            return MenuItem(caption, movement_actions(target), destination=target)
         if hook == "text":
             return MenuItem(caption, [
                 SetField(scene_runtime, "text", target),
@@ -60,6 +60,7 @@ init python:
         for exit_obj in room.visible_exits():
             items.append(MenuItem(
                 exit_obj.label,
-                movement_actions(exit_obj.target, getattr(exit_obj, "minutes_to_pass", 5))
+                movement_actions(exit_obj.target, getattr(exit_obj, "minutes_to_pass", 5)),
+                destination=exit_obj.target,
             ))
         return items

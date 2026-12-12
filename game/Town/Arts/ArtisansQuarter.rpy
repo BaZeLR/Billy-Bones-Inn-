@@ -22,7 +22,11 @@ init python:
         for _artisans_object in rooms.get("ArtisansQuarter").visible_objects():
             items.append(MenuItem(_artisans_object.name, Call("ArtisansQuarterObjectMenu", _artisans_object.object_id)))
         for _artisans_exit in rooms.get("ArtisansQuarter").visible_exits():
-            items.append(MenuItem(_artisans_exit.label, movement_actions(_artisans_exit.target, artisans_quarter_exit_minutes(_artisans_exit.target))))
+            items.append(MenuItem(
+                _artisans_exit.label,
+                movement_actions(_artisans_exit.target, artisans_quarter_exit_minutes(_artisans_exit.target)),
+                destination=_artisans_exit.target,
+            ))
         return items
 
     ArtisansQuarterRoomDefinition = Room(

@@ -41,7 +41,8 @@ def test_actual_forest_builder_offers_refill_only_at_open_spring(room_code, hour
     namespace = {
         "rooms": SimpleNamespace(current=room),
         "calendar_v2": SimpleNamespace(hour=hour, minute=minute),
-        "MenuItem": lambda caption, action: SimpleNamespace(caption=caption, action=action),
+        "MenuItem": lambda caption, action, destination="": SimpleNamespace(
+            caption=caption, action=action, destination=destination),
         "Call": lambda *args: args,
         "story_event_available": lambda *args: False,
         "werecat_can_set_bait": lambda *args: False,

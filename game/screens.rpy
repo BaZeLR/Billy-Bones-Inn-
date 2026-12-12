@@ -282,24 +282,28 @@ style input:
 ##
 ## https://www.renpy.org/doc/html/screen_special.html#choice
 init python:
-    def restore_menu_item_runtime(caption="", action=None):
-        return MenuItem(str(caption or ""), action)
+    def restore_menu_item_runtime(caption="", action=None, destination=""):
+        return MenuItem(str(caption or ""), action, destination)
 
     class MenuItem(object):
-        def __init__(self, caption, action):
+        def __init__(self, caption, action, destination=""):
             self.caption = caption
             self.action = action
+            self.destination = str(destination or "")
 
         def __getstate__(self):
-            return {"caption": str(self.caption or ""), "action": self.action}
+            return {"caption": str(self.caption or ""), "action": self.action,
+                    "destination": str(getattr(self, "destination", "") or "")}
 
         def __setstate__(self, state):
             state = dict(state or {})
             self.caption = str(state.get("caption", "") or "")
             self.action = state.get("action", None)
+            self.destination = str(state.get("destination", "") or "")
 
         def __reduce__(self):
-            return (restore_menu_item_runtime, (str(self.caption or ""), self.action))
+            return (restore_menu_item_runtime, (str(self.caption or ""), self.action,
+                                                str(getattr(self, "destination", "") or "")))
 
 screen choice_panel(items, label=None):
     vbox:
