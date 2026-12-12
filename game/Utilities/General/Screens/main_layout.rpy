@@ -306,7 +306,16 @@ screen current_action_panel(native_choice=None, dialogue=False):
     elif main_ui_runtime.action_content:
         use expression main_ui_runtime.action_content
     elif main_ui_runtime.action_items:
-        use choice_panel(main_ui_runtime.action_items)
+        $ _outdoor_routes = outdoor_map_routes()
+        if _outdoor_routes is not None:
+            $ _map_items = list(_outdoor_routes[1].values())
+            $ _interaction_items = [item for item in main_ui_runtime.action_items if item not in _map_items]
+            if _interaction_items:
+                use choice_panel(_interaction_items)
+            else:
+                text "Выберите место на карте." size 18 color "#d4b978"
+        else:
+            use choice_panel(main_ui_runtime.action_items)
     elif str(main_ui_runtime.mode or "") == "talk":
         null
     elif str(getattr(rooms.current, "code_name", "") or rooms.current_code or "").strip() == "TavernKitchen" and bool(player.tavern_management.breakfast.event_active):
@@ -683,6 +692,9 @@ screen main_ui_left_panel(room_name, desc, picture, dialogue=False, who=None):
         use main_ui_talk_panel(str(main_ui_runtime.selected_char or main_ui_runtime.girl_key or ""), room_name, desc, dialogue, who)
     elif not dialogue and str(main_ui_runtime.mode or "scene") in ("char", "event") and str(main_ui_runtime.selected_char or main_ui_runtime.girl_key or "") != "":
         use main_ui_girl_card_panel(str(main_ui_runtime.selected_char or main_ui_runtime.girl_key or ""))
+    elif not dialogue and outdoor_map_routes() is not None:
+        $ _outdoor_routes = outdoor_map_routes()
+        use outdoor_map_panel(room_name, desc, _outdoor_routes[0], _outdoor_routes[1])
     else:
         vbox:
             xfill True

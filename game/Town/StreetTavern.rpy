@@ -104,11 +104,15 @@ init python:
         return None
 
     def street_tavern_action_items():
-        items = []
+        items = list(travel_to_forest_actions("StreetTavern"))
         for room_object in rooms.get("StreetTavern").visible_game_items():
             items.append(MenuItem(room_object.name, Call("StreetTavernObjectMenu", room_object.object_id)))
         for room_exit in rooms.get("StreetTavern").visible_exits():
-            items.append(MenuItem(room_exit.label, movement_actions(room_exit.target, street_tavern_exit_minutes(room_exit.target))))
+            items.append(MenuItem(
+                room_exit.label,
+                movement_actions(room_exit.target, street_tavern_exit_minutes(room_exit.target)),
+                destination=room_exit.target,
+            ))
         return items
 
     def street_tavern_location_text():

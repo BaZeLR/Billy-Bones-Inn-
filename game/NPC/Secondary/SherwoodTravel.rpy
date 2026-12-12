@@ -70,7 +70,7 @@ label BlackwoodRoad:
     $ main_ui_runtime.action_title = "Блэквудская вырубка"
     $ main_ui_runtime.action_content = None
     $ main_ui_runtime.action_items = [
-        MenuItem("Вернуться в трактир", movement_actions("TavernMain", 60)),
+        MenuItem("Вернуться в трактир", movement_actions("TavernMain", 60), destination="TavernMain"),
     ]
     while True:
         call screen main_ui

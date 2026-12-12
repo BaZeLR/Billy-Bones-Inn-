@@ -136,7 +136,7 @@ init python:
         if rooms.get("Forest").is_first_visit():
             return []
         target = str(return_target or "StreetTavern")
-        return [MenuItem("Идти в лес", [SetDict(rooms.get("Forest").state, "return_target", target), Call("TravelToForest")])]
+        return [MenuItem("Идти в лес", [SetDict(rooms.get("Forest").state, "return_target", target), Call("TravelToForest")], destination="Forest")]
 
     def forest_can_depart_now():
         if forest_has_horse():
@@ -256,7 +256,7 @@ init python:
             items = []
             if bool(getattr(Mongol, "tavern_servant", False)) and "mongol" in player.combat.party:
                 items.append(MenuItem("Поговорить с Монголом", Call("MongolTavernTalk")))
-            items.append(MenuItem("Вернуться к трактиру", Call("ForestReturnToTavernAfterDusk")))
+            items.append(MenuItem("Вернуться к трактиру", Call("ForestReturnToTavernAfterDusk"), destination="StreetTavern"))
             return items
         items = []
         if bool(getattr(Mongol, "tavern_servant", False)) and "mongol" in player.combat.party:
@@ -285,16 +285,16 @@ init python:
                 items.append(MenuItem(str(getattr(item_obj, "name", item_id) or item_id) + " x" + str(units), Call("ForestSpawnedItemMenu", item_id)))
         for forest_exit in rooms.get("Forest").visible_exits():
             if str(forest_exit.target or "") == "StreetTavern":
-                items.append(MenuItem(forest_return_label_text(), Call("ForestReturnToOrigin")))
+                items.append(MenuItem(forest_return_label_text(), Call("ForestReturnToOrigin"), destination=forest_return_target()))
             else:
-                items.append(MenuItem(forest_exit.label, movement_actions(forest_exit.target, 30)))
+                items.append(MenuItem(forest_exit.label, movement_actions(forest_exit.target, 30), destination=forest_exit.target))
         return items
 
     def forest_subroom_action_items(room=None):
         room_obj = room or rooms.current
         room_code = str(getattr(room_obj, "code_name", "") or "")
         if forest_after_dusk():
-            return [MenuItem("Вернуться к трактиру", Call("ForestReturnToTavernAfterDusk"))]
+            return [MenuItem("Вернуться к трактиру", Call("ForestReturnToTavernAfterDusk"), destination="StreetTavern")]
         items = [MenuItem("Осмотреться", Call("ForestSubroomExplore"))]
         if story_event_available(room_code, "clara_follow"):
             items.append(MenuItem("Проследить за Клариссой", Call("checkTriggers", room_code, "clara_follow", 0)))
@@ -325,9 +325,9 @@ init python:
                 items.append(MenuItem(str(getattr(item_obj, "name", item_id) or item_id) + " x" + str(units), Call("ForestSubroomSpawnedItemMenu", item_id)))
         for forest_exit in room_obj.visible_exits():
             if str(forest_exit.target or "") == "StreetTavern":
-                items.append(MenuItem(forest_return_label_text(), Call("ForestReturnToOrigin")))
+                items.append(MenuItem(forest_return_label_text(), Call("ForestReturnToOrigin"), destination=forest_return_target()))
             else:
-                items.append(MenuItem(forest_exit.label, movement_actions(forest_exit.target, 30)))
+                items.append(MenuItem(forest_exit.label, movement_actions(forest_exit.target, 30), destination=forest_exit.target))
         return items
 
 
